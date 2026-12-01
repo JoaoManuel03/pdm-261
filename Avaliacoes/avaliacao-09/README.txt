@@ -80,16 +80,7 @@ lib/
 4. A resposta é decodificada e convertida em um objeto `Cep`.
 5. A tela é atualizada com `setState`, e o novo item aparece no topo da lista.
 
-## Tratamento de erros
 
-| Situação | Mensagem exibida |
-|---|---|
-| CEP com menos ou mais de 8 dígitos | O CEP deve ter 8 dígitos. |
-| CEP não existente (`"erro": true` na API) | CEP não encontrado. |
-| Sem conexão com a internet | Sem conexão com a internet. |
-| Timeout após 10 segundos | A conexão demorou demais. Tente novamente. |
-| Servidor fora do ar ou status diferente de 200 | Serviço indisponível no momento (código ...). |
-| Resposta que não é JSON válido | O servidor enviou uma resposta inválida. |
 
 ## Limitações conhecidas
 
@@ -97,12 +88,7 @@ lib/
 - A função de pull-to-refresh consulta novamente todos os CEPs de uma vez. Com listas muito grandes, isso pode ser lento. Uma alternativa seria limitar o número de requisições simultâneas.
 - A versão web não usa `dart:io`, então o tratamento de `SocketException` precisa de ajuste para essa plataforma.
 
-## Possíveis evoluções
 
-- Persistir a lista com `shared_preferences` ou `sqflite`
-- Migrar o estado para `Provider`, `Cubit` (flutter_bloc) ou Riverpod
-- Executar o `jsonDecode` em um isolate com `compute()` para listas grandes
-- Adicionar testes unitários para `CepService` com um cliente HTTP simulado (`MockClient`, do pacote `http/testing.dart`)
 
 ## Variações do projeto
 
@@ -115,9 +101,5 @@ A mesma estrutura serve para outras APIs REST, mudando apenas o serviço e o mod
 
 ## Autor
 
-Nome: SEU_NOME
-Curso / Disciplina: NOME_DA_DISCIPLINA
-
-## Licença
-
-Projeto de uso acadêmico. Adicione uma licença (por exemplo, MIT) se quiser permitir reuso.
+Nome: João Manuel Dias Lopes
+Curso / Disciplina: PDM 261 - Telemática
